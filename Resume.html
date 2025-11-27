@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajith Kumar B – Resume</title>
+
+  <!-- Inter Font (optional, similar to Enhancv style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f5f7;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    body {
+      padding: 24px;
+    }
+
+    /* Download Button (hidden in print) */
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .download-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #f97316;
+      color: #ffffff;
+      font-weight: 500;
+      box-shadow: 0 8px 15px rgba(249, 115, 22, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.4);
+      background: #ea580c;
+    }
+
+    /* Resume Page */
+    .resume-page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
+      padding: 32px 40px 32px 40px;
+    }
+
+    /* Header */
+    .resume-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .role {
+      font-size: 16px;
+      font-weight: 500;
+      color: #f97316;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .contact span,
+    .contact a {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      word-break: break-all;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+      color: #111827;
+    }
+
+    /* Layout: two columns */
+    .content {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: orange;
+      margin-bottom: 8px;
+    }
+
+    .summary-text {
+      font-size: 12px;
+      color: #374151;
+      text-align: justify;
+    }
+
+    /* Experience */
+    .experience-item {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .experience-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .exp-position {
+      font-weight: 600;
+    }
+
+    .exp-company {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .exp-location {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .exp-dates {
+      font-size: 12px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .exp-subtitle {
+      font-size: 12px;
+      color: #6b7280;
+      margin: 2px 0 4px 0;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .exp-bullets li::before {
+      content: "•";
+      margin-right: 6px;
+      color: #f97316;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 3px;
+    }
+
+    /* Sidebar sections */
+    .pill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .pill-list li {
+      margin-bottom: 4px;
+    }
+
+    .skills-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .skills-label {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    /* Projects */
+    .project-item {
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 12px;
+      color: #111827;
+    }
+
+    .project-dates {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: #374151;
+    }
+
+    /* Interests */
+    .interests-text {
+      font-size: 12px;
+      color: #374151;
+    }
+
+    /* Print styles */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .resume-page {
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .resume-page {
+        padding: 20px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Download Button -->
+  <div class="toolbar">
+    <button class="download-btn" onclick="generatePDF()">Download PDF</button>
+  </div>
+
+  <!-- Resume -->
+  <div class="resume-page" id="resume">
+    <!-- Header -->
+    <header class="resume-header">
+      <div class="name">AJITH KUMAR B</div>
+      <div class="role">Software Developer</div>
+      <div class="contact">
+        <span>📞 8825658972</span>
+        <span><i class="fa-brands fa-whatsapp" style="font-size:18px;color:#25D366;"></i>
+
+          9894752879</span>
+        <span><i class="fa-solid fa-envelope" style="font-size:15px;color:#eb2705;"></i>
+          <a href="mailto:ajithmaxwell3096@gmail.com">ajithmaxwell3096@gmail.com</a></span>
+        <span><i class="fa-brands fa-github" style="font-size:17px;color:#000;"></i>
+          <a href="https://github.com/ajithakvp" target="_blank">github.com/ajithakvp</a></span>
+        <span><i class="fa-solid fa-globe" style="font-size:15px;color:#1d5eba;"></i>
+          <a href="https://ajithakvp.github.io/Portfolio" target="_blank">ajithakvp.github.io/Portfolio</a></span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- SUMMARY -->
+        <section>
+          <h2 class="section-title">Summary</h2>
+          <p class="summary-text">
+            I am a self-motivated and hardworking software developer with a Bachelor's degree in Computer Application.
+            I seek opportunities to work in challenging environments, leveraging my skills in Android and web
+            development. My experience includes developing ERP systems, payroll applications, and various mobile apps.
+            I am dedicated to enhancing organization processes and user experiences through innovative software
+            solutions.
+          </p>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section>
+          <h2 class="section-title">Experience</h2>
+
+
+
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-position">Freelance Mobile App Developer</div>
+                <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
+                      style="font-size:10px;color:#2269cc;"></i>
+                    <a href="https://roatre.com/" style="text-decoration: none;">https://roatre.com</a></span></div>
+              </div>
+              <div class="exp-dates">10/2025 – 12/2025</div>
+            </div>
+            <div class="exp-subtitle">Independent software development projects</div>
+            <ul class="exp-bullets">
+              <li>Developed a sports club–focused platform to help athletes and coaches track performance and analyze
+                training data.</li>
+              <li>Enabled identification of emerging talent and smarter progress tracking.</li>
+
+            </ul>
+            <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech Stack: Android Native (Java & XML) with
+              PHP and MySQL (GCP VM)</p>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-position">Freelance Web Developer</div>
+                <div class="exp-company">NAM InfoCom Private Limited</div>
+              </div>
+              <div class="exp-dates">08/2025 – 09/2025</div>
+            </div>
+
+            <div class="exp-subtitle">Independent Web Application Development</div>
+
+            <ul class="exp-bullets">
+              <li>Developed a PHP + PostgreSQL–based web panel for managing FreeSWITCH configurations with an intuitive
+                UI.</li>
+              <li>Implemented complete CRUD functionality for users, subscriber IDs, ports, and IP settings through
+                responsive modal forms.</li>
+              <li>Automated synchronization of PostgreSQL data to XML configuration files within the FreeSWITCH system
+                directory.</li>
+              <li>Created a CDR (Call Detail Records) reporting module with advanced filters, pagination, and export
+                support (CSV/Excel).</li>
+              <li>Integrated WebService APIs to enable real-time FreeSWITCH configuration updates directly from the web
+                interface.</li>
+            </ul>
+
+            <p style="font-size: 11px; font-weight: bold; color: #111827;">
+              Tech Stack: HTML, CSS (Bootstrap), JavaScript, jQuery, AJAX, PHP, PostgreSQL.
+            </p>
+          </div>
+
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-position">Freelance Web Designer</div>
+                <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
+                      style="font-size:10px;color:#2269cc;"></i><a href="https://roatre.com/"
+                      style="text-decoration: none;"> https://roatre.com</a></span></div>
+              </div>
+              <div class="exp-dates">07/2025 – 08/2025</div>
+            </div>
+            <div class="exp-subtitle">Independent software development projects</div>
+            <ul class="exp-bullets">
+              <li>Designed a sports club–focused platform to help athletes and coaches track performance and analyze
+                training data.</li>
+              <li>Enabled identification of emerging talent and smarter progress tracking.</li>
+              <li>Trusted nationwide by sports professionals for informed decision-making.</li>
+            </ul>
+            <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech stack: HTML, CSS (Bootstrap), JavaScript —
+              Hosted on GoDaddy.
+            </p>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-position">Android &amp; Web Developer</div>
+                <div class="exp-company">Cistron Systems Private Limited</div>
+                <div class="exp-location">Trichy</div>
+              </div>
+              <div class="exp-dates">10/2022 – 07/2025</div>
+            </div>
+            <div class="exp-subtitle">A company focused on developing software solutions</div>
+            <ul class="exp-bullets">
+              <li>Developed ERP systems handling employee details, attendance, leave records, and salary reports.</li>
+              <li>Built admin tools for HR operations: attendance, performance tracking, salary management, and org
+                charts.</li>
+
+            </ul>
+
+            <p style="font-size: 11px;font-weight: bold;color: #111827;">Android: Java, XML with PHP + MySQL backend.
+            </p>
+            <p style="font-size: 11px;font-weight: bold;color: #111827;">Web: HTML, CSS (Bootstrap), JavaScript, jQuery,
+              AJAX with PHP + MySQL backend.</p>
+          </div>
+
+
+        </section>
+
+
+      </div>
+
+      <!-- RIGHT COLUMN (SIDEBAR) -->
+      <aside>
+
+
+
+        <!-- SKILLS -->
+        <section>
+          <h2 class="section-title">Skills</h2>
+          <div class="skills-block">
+            <div>
+              <div class="skills-label">Mobile Development</div>
+              <div>Android Studio (XML + Java), Backend – PHP with MySQL / PostgreSQL</div>
+            </div>
+            <div>
+              <div class="skills-label">Web Development</div>
+              <div>HTML, CSS, JavaScript, jQuery, AJAX, Backend – PHP with MySQL / PostgreSQL</div>
+            </div>
+          </div>
+        </section>
+
+
+
+
+        <!-- PROJECTS -->
+        <section>
+          <h2 class="section-title">Projects</h2>
+          <div class="project-item">
+            <div class="project-title">Location Tracking App</div>
+            <p class="project-desc">
+              Built an app that tracks location coordinates and stores the current latitude, longitude, and address in a
+              .txt file.
+            </p>
+          </div>
+
+          <div class="project-item">
+            <div class="project-title">Chatting App</div>
+            <p class="project-desc">
+              Created a simple real-time chat application using Firebase as backend.
+            </p>
+          </div>
+
+          <div class="project-item">
+            <div class="project-title">NMC Attendance App</div>
+            <p class="project-desc">
+              Designed an app for easy student attendance tracking with simple mark-and-save functionality.
+            </p>
+          </div>
+
+          <div class="project-item">
+            <div class="project-title">Payroll User App</div>
+            <p class="project-desc">
+              Developed a payroll app enabling users to upload photos, mark attendance, track location, and manage
+              background information.
+            </p>
+          </div>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+        <section>
+          <h2 class="section-title">Education</h2>
+          <ul class="pill-list">
+            <li><strong>Bachelor of Computer Application (BCA)</strong><br>National College, Trichy<br><span
+                style="font-size:12px;color:#6b7280;">06/2017 – 07/2020</span></li>
+            <li style="margin-top:8px;"><strong>Higher Secondary School</strong><br>RC Higher Secondary School<br><span
+                style="font-size:12px;color:#6b7280;">06/2015 – 05/2017</span></li>
+          </ul>
+        </section>
+
+        <!-- KEY ACHIEVEMENTS -->
+        <section>
+          <h2 class="section-title">Key Achievements</h2>
+          <ul class="pill-list">
+            <li><strong>ERP System Development</strong><br>Successfully developed a comprehensive ERP system that
+              streamlined HR operations and improved process efficiency.</li>
+            <li><strong>Innovative App Development</strong><br>Created applications that enhance user experience,
+              including payroll and school management systems.</li>
+          </ul>
+        </section>
+
+
+
+        <!-- INTERESTS -->
+        <section>
+          <h2 class="section-title">Interests</h2>
+          <p class="interests-text">
+            Tech enthusiast who enjoys building PC systems and services, mobile application development, and playing
+            video games.
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+
+<!-- REAL PDF GENERATOR -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<script>
+  async function generatePDF() {
+    const { jsPDF } = window.jspdf;
+
+    const element = document.getElementById("resume");
+
+    const canvas = await html2canvas(element, { scale: 2 });
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "pt", "a5");
+    const width = pdf.internal.pageSize.getWidth();
+    const height = (canvas.height * width) / canvas.width;
+
+    pdf.addImage(imgData, "PNG", 0, 0, width, height);
+    pdf.save("Ajith-Kumar-Resume.pdf");
+  }
+</script>
+
+</html>
