@@ -21,6 +21,14 @@
       box-sizing: border-box;
     }
 
+    #resume {
+      width: 794px;
+      /* A4 width in px */
+      margin: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
     html,
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,7 +64,7 @@
 
     .download-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.4);
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
       background: #ea580c;
     }
 
@@ -81,7 +89,7 @@
     }
 
     .name {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -89,7 +97,7 @@
     }
 
     .role {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 500;
       color: #f97316;
       text-transform: uppercase;
@@ -101,7 +109,7 @@
       flex-wrap: wrap;
       gap: 10px 20px;
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 10px;
       color: #4b5563;
     }
 
@@ -134,7 +142,7 @@
     }
 
     .section-title {
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -143,15 +151,15 @@
     }
 
     .summary-text {
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
       text-align: justify;
     }
 
     /* Experience */
     .experience-item {
-      margin-bottom: 12px;
-      padding-bottom: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #f3f4f6;
     }
 
@@ -165,7 +173,7 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 600;
       color: #111827;
     }
@@ -180,18 +188,18 @@
     }
 
     .exp-location {
-      font-size: 12px;
+      font-size: 10px;
       color: #6b7280;
     }
 
     .exp-dates {
-      font-size: 12px;
+      font-size: 10px;
       color: #6b7280;
       white-space: nowrap;
     }
 
     .exp-subtitle {
-      font-size: 12px;
+      font-size: 10px;
       color: #6b7280;
       margin: 2px 0 4px 0;
     }
@@ -200,7 +208,7 @@
       list-style: none;
       padding-left: 0;
       margin: 4px 0 0 0;
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
     }
 
@@ -219,7 +227,7 @@
       list-style: none;
       padding: 0;
       margin: 0;
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
     }
 
@@ -231,7 +239,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
     }
 
@@ -247,24 +255,24 @@
 
     .project-title {
       font-weight: 600;
-      font-size: 12px;
+      font-size: 10px;
       color: #111827;
     }
 
     .project-dates {
-      font-size: 12px;
+      font-size: 10px;
       color: #6b7280;
       margin-bottom: 2px;
     }
 
     .project-desc {
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
     }
 
     /* Interests */
     .interests-text {
-      font-size: 12px;
+      font-size: 10px;
       color: #374151;
     }
 
@@ -298,7 +306,7 @@
     /* Responsive */
     @media (max-width: 768px) {
       body {
-        padding: 12px;
+        padding: 10px;
       }
 
       .resume-page {
@@ -531,9 +539,9 @@
           <h2 class="section-title">Education</h2>
           <ul class="pill-list">
             <li><strong>Bachelor of Computer Application (BCA)</strong><br>National College, Trichy<br><span
-                style="font-size:12px;color:#6b7280;">06/2017 – 07/2020</span></li>
+                style="font-size:10px;color:#6b7280;">06/2017 – 07/2020</span></li>
             <li style="margin-top:8px;"><strong>Higher Secondary School</strong><br>RC Higher Secondary School<br><span
-                style="font-size:12px;color:#6b7280;">06/2015 – 05/2017</span></li>
+                style="font-size:10px;color:#6b7280;">06/2015 – 05/2017</span></li>
           </ul>
         </section>
 
@@ -564,25 +572,25 @@
 </body>
 
 <!-- REAL PDF GENERATOR -->
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
-  async function generatePDF() {
-    const { jsPDF } = window.jspdf;
-
+  function generatePDF() {
     const element = document.getElementById("resume");
 
-    const canvas = await html2canvas(element, { scale: 2 });
-    const imgData = canvas.toDataURL("image/png");
+    const opt = {
+      margin: 0,
+      filename: 'Ajith-Kumar-Resume.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'pt', format: 'a4', orientation: 'portrait' }
+    };
 
-    const pdf = new jsPDF("p", "pt", "a5");
-    const width = pdf.internal.pageSize.getWidth();
-    const height = (canvas.height * width) / canvas.width;
-
-    pdf.addImage(imgData, "PNG", 0, 0, width, height);
-    pdf.save("Ajith-Kumar-Resume.pdf");
+    html2pdf().set(opt).from(element).save();
   }
 </script>
+
+
+
 
 </html>
