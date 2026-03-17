@@ -46,7 +46,7 @@
       max-width: 900px;
       margin: 0 auto 16px auto;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
     }
 
     .download-btn {
@@ -303,23 +303,181 @@
 
 
 
-    /* Responsive */
+
+    /* 🔥 MOBILE OPTIMIZATION */
     @media (max-width: 768px) {
+      body:not(.pdf-mode) #resume {
+        width: 100%;
+      }
+
+      body:not(.pdf-mode) .content {
+        grid-template-columns: 1fr;
+      }
+
+      #resume {
+        width: 794px;
+        font-size: 14px;
+
+      }
+
+      /* Prevent overflow */
+      .resume-page {
+        overflow: hidden;
+      }
+
+
+
       body {
-        padding: 10px;
+        padding: 8px;
       }
 
       .resume-page {
-        padding: 20px;
+        padding: 16px;
+        border-radius: 10px;
+      }
+
+      .name {
+        font-size: 18px;
+      }
+
+      .role {
+        font-size: 12px;
+      }
+
+      .contact {
+        font-size: 11px;
+        gap: 6px 10px;
       }
 
       .content {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .section-title {
+        font-size: 11px;
+      }
+
+      .summary-text,
+      .exp-header,
+      .exp-subtitle,
+      .exp-bullets,
+      .project-desc,
+      .pill-list,
+      .interests-text {
+        font-size: 11px;
+      }
+
+      .skills-block {
+        font-size: 11px;
+        line-height: 1.6;
       }
 
       .exp-header {
         flex-direction: column;
-        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .exp-dates {
+        font-size: 10px;
+      }
+
+      .project-title {
+        font-size: 11px;
+      }
+
+      /* Button full width */
+      .download-btn {
+        width: 100%;
+        font-size: 13px;
+      }
+    }
+
+    /* =========================
+   🔥 PDF MODE (FINAL CLEAN)
+========================= */
+
+    body.pdf-mode {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      -webkit-font-smoothing: antialiased;
+
+      /* 🔥 IMPORTANT: force desktop width on mobile */
+      min-width: 1200px;
+
+      /* ❌ REMOVE FLEX + OVERFLOW (causes left cut) */
+      display: block;
+    }
+
+    /* Center wrapper */
+    body.pdf-mode .pdf-wrapper {
+      width: 794px;
+      margin: 0 auto;
+    }
+
+    /* Resume width (A4) */
+    body.pdf-mode #resume {
+      width: 794px !important;
+      margin: 0 auto !important;
+    }
+
+    /* Page spacing */
+    body.pdf-mode .resume-page {
+      padding: 30px !important;
+      box-sizing: border-box;
+    }
+
+    /* 🔥 FIX 2-COLUMN LAYOUT */
+    body.pdf-mode .content {
+      display: grid !important;
+      grid-template-columns: 65% 35% !important;
+      gap: 16px !important;
+    }
+
+    /* Prevent right column squeeze */
+    body.pdf-mode aside {
+      width: 100%;
+    }
+
+    /* Prevent breaking */
+    body.pdf-mode section,
+    body.pdf-mode .experience-item,
+    body.pdf-mode .project-item {
+      page-break-inside: avoid;
+    }
+
+    /* Text clarity */
+    body.pdf-mode .summary-text,
+    body.pdf-mode .exp-bullets,
+    body.pdf-mode .project-desc,
+    body.pdf-mode .skills-block {
+      font-size: 10px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* Titles */
+    body.pdf-mode .name,
+    body.pdf-mode .section-title {
+      font-weight: 700;
+    }
+
+    body.pdf-mode .skills-label,
+    body.pdf-mode .exp-position,
+    body.pdf-mode .project-title {
+      font-weight: 600;
+    }
+
+    /* Prevent overflow issues */
+    body.pdf-mode * {
+      overflow-wrap: break-word;
+    }
+
+    /* 🔥 MOBILE OVERRIDE (important) */
+    @media screen and (max-width: 768px) {
+      body.pdf-mode .content {
+        display: grid !important;
+        grid-template-columns: 65% 35% !important;
       }
     }
   </style>
@@ -332,221 +490,254 @@
   </div>
 
   <!-- Resume -->
-  <div class="resume-page" id="resume">
-    <!-- Header -->
-    <header class="resume-header">
-      <div class="name">AJITH KUMAR B</div>
-      <div class="role">Software Developer</div>
-      <div class="contact">
-        <span>📞 8825658972</span>
-        <span><i class="fa-brands fa-whatsapp" style="font-size:18px;color:#25D366;"></i>
+  <div class="pdf-wrapper">
 
-          9894752879</span>
-        <span><i class="fa-solid fa-envelope" style="font-size:15px;color:#eb2705;"></i>
-          <a href="mailto:ajithmaxwell3096@gmail.com">ajithmaxwell3096@gmail.com</a></span>
-        <span><i class="fa-brands fa-github" style="font-size:17px;color:#000;"></i>
-          <a href="https://github.com/ajithakvp" target="_blank">github.com/ajithakvp</a></span>
-        <span><i class="fa-solid fa-globe" style="font-size:15px;color:#1d5eba;"></i>
-          <a href="https://ajithakvp.github.io/Portfolio" target="_blank">ajithakvp.github.io/Portfolio</a></span>
-      </div>
-    </header>
+    <div class="resume-page" id="resume">
+      <!-- Header -->
+      <header class="resume-header">
+        <div class="name">AJITH KUMAR B</div>
+        <div class="role">Software Developer</div>
+        <div class="contact">
+          <span>📞 8825658972</span>
+          <span><i class="fa-brands fa-whatsapp" style="font-size:18px;color:#25D366;"></i>
 
-    <main class="content">
-      <!-- LEFT COLUMN -->
-      <div>
-        <!-- SUMMARY -->
-        <section>
-          <h2 class="section-title">Summary</h2>
-          <p class="summary-text">
-            I am a self-motivated and hardworking software developer with a Bachelor's degree in Computer Application.
-            I seek opportunities to work in challenging environments, leveraging my skills in Android and web
-            development. My experience includes developing ERP systems, payroll applications, and various mobile apps.
-            I am dedicated to enhancing organization processes and user experiences through innovative software
-            solutions.
-          </p>
-        </section>
+            9894752879</span>
+          <span><i class="fa-solid fa-envelope" style="font-size:15px;color:#eb2705;"></i>
+            <a href="mailto:ajithmaxwell3096@gmail.com">ajithmaxwell3096@gmail.com</a></span>
+          <span><i class="fa-brands fa-github" style="font-size:17px;color:#000;"></i>
+            <a href="https://github.com/ajithakvp" target="_blank">github.com/ajithakvp</a></span>
+          <span><i class="fa-solid fa-globe" style="font-size:15px;color:#1d5eba;"></i>
+            <a href="https://ajithakvp.github.io/Portfolio" target="_blank">ajithakvp.github.io/Portfolio</a></span>
+        </div>
+      </header>
 
-        <!-- EXPERIENCE -->
-        <section>
-          <h2 class="section-title">Experience</h2>
+      <main class="content">
+        <!-- LEFT COLUMN -->
+        <div>
+          <!-- SUMMARY -->
+          <section>
+            <h2 class="section-title">Summary</h2>
+            <p class="summary-text">
+                  Software Developer with hands-on experience in Android and Web Development. Skilled in building scalable
+              applications including ERP systems, payroll solutions, and mobile apps. Strong problem-solving abilities
+              with a focus on performance, user experience, and continuous learning.
+              <!-- I am a self-motivated and hardworking software developer with a Bachelor's degree in Computer Application.
+              I seek opportunities to work in challenging environments, leveraging my skills in Android and web
+              development. My experience includes developing ERP systems, payroll applications, and various mobile apps.
+              I am dedicated to enhancing organization processes and user experiences through innovative software
+              solutions. -->
+            </p>
+          </section>
+
+          <!-- EXPERIENCE -->
+          <section>
+            <h2 class="section-title">Experience</h2>
 
 
 
 
-          <div class="experience-item">
-            <div class="exp-header">
-              <div>
-                <div class="exp-position">Freelance Mobile App Developer</div>
-                <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
-                      style="font-size:10px;color:#2269cc;"></i>
-                    <a href="https://roatre.com/reg.html" style="text-decoration: none;">https://roatre.com/reg.html</a></span></div>
+            <div class="experience-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-position">Freelance Mobile App Developer</div>
+                  <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
+                        style="font-size:10px;color:#2269cc;"></i>
+                      <a href="https://roatre.com/reg.html"
+                        style="text-decoration: none;">https://roatre.com/reg.html</a></span></div>
+                </div>
+                <div class="exp-dates">10/2025 – 02/2026</div>
               </div>
-              <div class="exp-dates">10/2025 – 12/2025</div>
+              <div class="exp-subtitle">Independent software development projects</div>
+              <ul class="exp-bullets">
+                <li>Developed a sports club–focused platform to help athletes and coaches track performance and analyze
+                  training data.</li>
+                <li>Enabled identification of emerging talent and smarter progress tracking.</li>
+
+              </ul>
+              <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech Stack: Android Native (Java & XML) with
+                PHP and MySQL (GCP VM)</p>
             </div>
-            <div class="exp-subtitle">Independent software development projects</div>
-            <ul class="exp-bullets">
-              <li>Developed a sports club–focused platform to help athletes and coaches track performance and analyze
-                training data.</li>
-              <li>Enabled identification of emerging talent and smarter progress tracking.</li>
 
-            </ul>
-            <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech Stack: Android Native (Java & XML) with
-              PHP and MySQL (GCP VM)</p>
-          </div>
-
-          <div class="experience-item">
-            <div class="exp-header">
-              <div>
-                <div class="exp-position">Freelance Web Developer</div>
-                <div class="exp-company">NAM InfoCom Private Limited</div>
+            <div class="experience-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-position">Freelance Web Developer</div>
+                  <div class="exp-company">NAM InfoCom Private Limited</div>
+                </div>
+                <div class="exp-dates">08/2025 – 09/2025</div>
               </div>
-              <div class="exp-dates">08/2025 – 09/2025</div>
+
+              <div class="exp-subtitle">Independent Web Application Development</div>
+
+              <ul class="exp-bullets">
+                <li>Developed a PHP + PostgreSQL–based web panel for managing FreeSWITCH configurations with an
+                  intuitive
+                  UI.</li>
+                <li>Implemented complete CRUD functionality for users, subscriber IDs, ports, and IP settings through
+                  responsive modal forms.</li>
+                <li>Automated synchronization of PostgreSQL data to XML configuration files within the FreeSWITCH system
+                  directory.</li>
+                <li>Created a CDR (Call Detail Records) reporting module with advanced filters, pagination, and export
+                  support (CSV/Excel).</li>
+                <li>Integrated WebService APIs to enable real-time FreeSWITCH configuration updates directly from the
+                  web
+                  interface.</li>
+              </ul>
+
+              <p style="font-size: 11px; font-weight: bold; color: #111827;">
+                Tech Stack: HTML, CSS (Bootstrap), JavaScript, jQuery, AJAX, PHP, PostgreSQL.
+              </p>
             </div>
 
-            <div class="exp-subtitle">Independent Web Application Development</div>
 
-            <ul class="exp-bullets">
-              <li>Developed a PHP + PostgreSQL–based web panel for managing FreeSWITCH configurations with an intuitive
-                UI.</li>
-              <li>Implemented complete CRUD functionality for users, subscriber IDs, ports, and IP settings through
-                responsive modal forms.</li>
-              <li>Automated synchronization of PostgreSQL data to XML configuration files within the FreeSWITCH system
-                directory.</li>
-              <li>Created a CDR (Call Detail Records) reporting module with advanced filters, pagination, and export
-                support (CSV/Excel).</li>
-              <li>Integrated WebService APIs to enable real-time FreeSWITCH configuration updates directly from the web
-                interface.</li>
-            </ul>
-
-            <p style="font-size: 11px; font-weight: bold; color: #111827;">
-              Tech Stack: HTML, CSS (Bootstrap), JavaScript, jQuery, AJAX, PHP, PostgreSQL.
-            </p>
-          </div>
-
-
-          <div class="experience-item">
-            <div class="exp-header">
-              <div>
-                <div class="exp-position">Freelance Web Designer</div>
-                <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
-                      style="font-size:10px;color:#2269cc;"></i><a href="https://roatre.com/"
-                      style="text-decoration: none;"> https://roatre.com</a></span></div>
+            <div class="experience-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-position">Freelance Web Designer</div>
+                  <div class="exp-company">Roatre – <span style="font-weight:400;"><i class="fa-solid fa-link"
+                        style="font-size:10px;color:#2269cc;"></i><a href="https://roatre.com/"
+                        style="text-decoration: none;"> https://roatre.com</a></span></div>
+                </div>
+                <div class="exp-dates">07/2025 – 08/2025</div>
               </div>
-              <div class="exp-dates">07/2025 – 08/2025</div>
+              <div class="exp-subtitle">Independent software development projects</div>
+              <ul class="exp-bullets">
+                <li>Designed a sports club–focused platform to help athletes and coaches track performance and analyze
+                  training data.</li>
+                <li>Enabled identification of emerging talent and smarter progress tracking.</li>
+                <li>Trusted nationwide by sports professionals for informed decision-making.</li>
+              </ul>
+              <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech stack: HTML, CSS (Bootstrap), JavaScript
+                —
+                Hosted on GoDaddy.
+              </p>
             </div>
-            <div class="exp-subtitle">Independent software development projects</div>
-            <ul class="exp-bullets">
-              <li>Designed a sports club–focused platform to help athletes and coaches track performance and analyze
-                training data.</li>
-              <li>Enabled identification of emerging talent and smarter progress tracking.</li>
-              <li>Trusted nationwide by sports professionals for informed decision-making.</li>
-            </ul>
-            <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech stack: HTML, CSS (Bootstrap), JavaScript —
-              Hosted on GoDaddy.
-            </p>
-          </div>
 
-          <div class="experience-item">
-            <div class="exp-header">
-              <div>
-                <div class="exp-position">Android &amp; Web Developer</div>
-                <div class="exp-company">Cistron Systems Private Limited</div>
-                <div class="exp-location">Trichy</div>
+            <div class="experience-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-position">Android &amp; Web Developer</div>
+                  <div class="exp-company">Cistron Systems Private Limited</div>
+                  <div class="exp-location">Trichy</div>
+                </div>
+                <div class="exp-dates">10/2022 – 07/2025</div>
               </div>
-              <div class="exp-dates">10/2022 – 07/2025</div>
-            </div>
-            <div class="exp-subtitle">A company focused on developing software solutions</div>
-            <ul class="exp-bullets">
-              <li>Developed ERP systems handling employee details, attendance, leave records, and salary reports.</li>
-              <li>Built admin tools for HR operations: attendance, performance tracking, salary management, and org
-                charts.</li>
+              <div class="exp-subtitle">A company focused on developing software solutions</div>
+              <ul class="exp-bullets">
+                <li>Developed ERP systems handling employee details, attendance, leave records, and salary reports.</li>
+                <li>Built admin tools for HR operations: attendance, performance tracking, salary management, and org
+                  charts.</li>
 
+              </ul>
+
+              <p style="font-size: 11px;font-weight: bold;color: #111827;">Android: Java, XML with PHP + MySQL backend.
+              </p>
+              <p style="font-size: 11px;font-weight: bold;color: #111827;">Web: HTML, CSS (Bootstrap), JavaScript,
+                jQuery,
+                AJAX with PHP + MySQL backend.</p>
+            </div>
+
+
+          </section>
+
+
+        </div>
+
+        <!-- RIGHT COLUMN (SIDEBAR) -->
+        <aside>
+
+
+
+          <!-- SKILLS -->
+          <section>
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-block">
+
+              <div class="skills-block">
+
+                <!-- Mobile Development -->
+                <div>
+                  <div class="skills-label">Mobile Development</div>
+                  <div>
+                    <strong>Core:</strong> Java<br>
+                    <strong>Frontend:</strong> Android XML (UI Design)<br>
+                    <strong>Frameworks/Libraries:</strong> Android SDK<br>
+                    <strong>Backend:</strong> PHP, Node.js (Express.js)<br>
+                    <strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br>
+                    <strong>Tools:</strong> Android Studio
+                  </div>
+                </div>
+
+                <!-- Web Development -->
+                <div>
+                  <div class="skills-label">Web Development</div>
+                  <div>
+                    <strong>Core:</strong> HTML, CSS, JavaScript<br>
+                    <strong>Frameworks/Libraries:</strong> React.js, Bootstrap, jQuery, AJAX<br>
+                    <strong>Backend:</strong> PHP, Node.js (Express.js)<br>
+                    <strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br>
+                    <strong>Tools:</strong> VS Code, Git
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+
+
+
+          <!-- PROJECTS -->
+          <section>
+            <h2 class="section-title">Projects</h2>
+            <div class="project-item">
+              <div class="project-title">Location Tracking App</div>
+              <p class="project-desc">
+                Built an app that tracks location coordinates and stores the current latitude, longitude, and address in
+                a
+                .txt file.
+              </p>
+            </div>
+
+            <div class="project-item">
+              <div class="project-title">Chatting App</div>
+              <p class="project-desc">
+                Created a simple real-time chat application using Firebase as backend.
+              </p>
+            </div>
+
+            <div class="project-item">
+              <div class="project-title">NMC Attendance App</div>
+              <p class="project-desc">
+                Designed an app for easy student attendance tracking with simple mark-and-save functionality.
+              </p>
+            </div>
+
+            <div class="project-item">
+              <div class="project-title">Payroll User App</div>
+              <p class="project-desc">
+                Developed a payroll app enabling users to upload photos, mark attendance, track location, and manage
+                background information.
+              </p>
+            </div>
+
+          </section>
+
+
+          <!-- EDUCATION -->
+          <section>
+            <h2 class="section-title">Education</h2>
+            <ul class="pill-list">
+              <li><strong>Bachelor of Computer Application (BCA)</strong><br>National College, Trichy<br><span
+                  style="font-size:10px;color:#6b7280;">06/2017 – 07/2020</span></li>
+              <li style="margin-top:8px;"><strong>Higher Secondary School</strong><br>RC Higher Secondary
+                School<br><span style="font-size:10px;color:#6b7280;">06/2015 – 05/2017</span></li>
             </ul>
+          </section>
 
-            <p style="font-size: 11px;font-weight: bold;color: #111827;">Android: Java, XML with PHP + MySQL backend.
-            </p>
-            <p style="font-size: 11px;font-weight: bold;color: #111827;">Web: HTML, CSS (Bootstrap), JavaScript, jQuery,
-              AJAX with PHP + MySQL backend.</p>
-          </div>
-
-
-        </section>
-
-
-      </div>
-
-      <!-- RIGHT COLUMN (SIDEBAR) -->
-      <aside>
-
-
-
-        <!-- SKILLS -->
-        <section>
-          <h2 class="section-title">Skills</h2>
-          <div class="skills-block">
-            <div>
-              <div class="skills-label">Mobile Development</div>
-              <div>Android Studio (XML + Java), Backend – PHP with MySQL / PostgreSQL</div>
-            </div>
-            <div>
-              <div class="skills-label">Web Development</div>
-              <div>HTML, CSS, JavaScript, jQuery, AJAX, Backend – PHP with MySQL / PostgreSQL</div>
-            </div>
-          </div>
-        </section>
-
-
-
-
-        <!-- PROJECTS -->
-        <section>
-          <h2 class="section-title">Projects</h2>
-          <div class="project-item">
-            <div class="project-title">Location Tracking App</div>
-            <p class="project-desc">
-              Built an app that tracks location coordinates and stores the current latitude, longitude, and address in a
-              .txt file.
-            </p>
-          </div>
-
-          <div class="project-item">
-            <div class="project-title">Chatting App</div>
-            <p class="project-desc">
-              Created a simple real-time chat application using Firebase as backend.
-            </p>
-          </div>
-
-          <div class="project-item">
-            <div class="project-title">NMC Attendance App</div>
-            <p class="project-desc">
-              Designed an app for easy student attendance tracking with simple mark-and-save functionality.
-            </p>
-          </div>
-
-          <div class="project-item">
-            <div class="project-title">Payroll User App</div>
-            <p class="project-desc">
-              Developed a payroll app enabling users to upload photos, mark attendance, track location, and manage
-              background information.
-            </p>
-          </div>
-
-        </section>
-
-
-        <!-- EDUCATION -->
-        <section>
-          <h2 class="section-title">Education</h2>
-          <ul class="pill-list">
-            <li><strong>Bachelor of Computer Application (BCA)</strong><br>National College, Trichy<br><span
-                style="font-size:10px;color:#6b7280;">06/2017 – 07/2020</span></li>
-            <li style="margin-top:8px;"><strong>Higher Secondary School</strong><br>RC Higher Secondary School<br><span
-                style="font-size:10px;color:#6b7280;">06/2015 – 05/2017</span></li>
-          </ul>
-        </section>
-
-        <!-- KEY ACHIEVEMENTS -->
-        <section>
+          <!-- KEY ACHIEVEMENTS -->
+          <!-- <section>
           <h2 class="section-title">Key Achievements</h2>
           <ul class="pill-list">
             <li><strong>ERP System Development</strong><br>Successfully developed a comprehensive ERP system that
@@ -554,43 +745,63 @@
             <li><strong>Innovative App Development</strong><br>Created applications that enhance user experience,
               including payroll and school management systems.</li>
           </ul>
-        </section>
+        </section> -->
 
 
 
-        <!-- INTERESTS -->
-        <section>
-          <h2 class="section-title">Interests</h2>
-          <p class="interests-text">
-            Tech enthusiast who enjoys building PC systems and services, mobile application development, and playing
-            video games.
-          </p>
-        </section>
-      </aside>
-    </main>
+          <!-- INTERESTS -->
+          <section>
+            <h2 class="section-title">Interests</h2>
+            <p class="interests-text">
+              Tech enthusiast who enjoys building PC systems and services, mobile application development, and playing
+              video games.
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
   </div>
 </body>
 
-<!-- REAL PDF GENERATOR -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
   function generatePDF() {
-    const element = document.getElementById("resume");
+    const element = document.querySelector("#resume"); // 🔥 CHANGE HERE
+
+    document.body.classList.add("pdf-mode");
 
     const opt = {
       margin: 0,
       filename: 'Ajith-Kumar-Resume.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true },
-      jsPDF: { unit: 'pt', format: 'a4', orientation: 'portrait' }
+
+      image: { type: 'jpeg', quality: 1 },
+
+      html2canvas: {
+        scale: 4,
+        useCORS: true,
+
+        // 🔥 MOST IMPORTANT FIX
+        scrollX: -window.scrollX,
+        scrollY: -window.scrollY,
+
+        // Force proper rendering
+        windowWidth: document.body.scrollWidth
+      },
+
+      jsPDF: {
+        unit: 'pt',
+        format: 'a4',
+        orientation: 'portrait'
+      },
+      pagebreak: { mode: ['avoid-all'] }
     };
 
-    html2pdf().set(opt).from(element).save();
+    html2pdf().set(opt).from(element).save().then(() => {
+      document.body.classList.remove("pdf-mode");
+    });
   }
 </script>
-
-
-
 
 </html>
