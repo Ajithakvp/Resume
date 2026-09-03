@@ -276,28 +276,64 @@
       color: #374151;
     }
 
-    /* Print styles */
     @page {
       size: A4;
-      margin: 12mm;
+      margin: 0;
+      /* 🔥 remove browser margin */
     }
 
     @media print {
+
+      html,
       body {
-        background: #ffffff;
+        width: 794px;
+        height: auto;
+        margin: 0;
         padding: 0;
+        background: #ffffff !important;
       }
 
+      /* Hide button */
       .toolbar {
-        display: none;
+        display: none !important;
+      }
+
+      /* Center content */
+      body {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Exact resume size */
+      #resume {
+        width: 794px !important;
+        margin: 0 auto !important;
       }
 
       .resume-page {
-        max-width: none;
-        margin: 0;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 0;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 30px !important;
+      }
+
+      /* 🔥 FIX GRID BREAK */
+      .content {
+        display: grid !important;
+        grid-template-columns: 65% 35% !important;
+        gap: 16px !important;
+      }
+
+      /* Prevent break inside sections */
+      section,
+      .experience-item,
+      .project-item {
+        page-break-inside: avoid !important;
+      }
+
+      /* Keep colors (IMPORTANT) */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
 
@@ -518,7 +554,7 @@
           <section>
             <h2 class="section-title">Summary</h2>
             <p class="summary-text">
-                  Software Developer with hands-on experience in Android and Web Development. Skilled in building scalable
+              Software Developer with hands-on experience in Android and Web Development. Skilled in building scalable
               applications including ERP systems, payroll solutions, and mobile apps. Strong problem-solving abilities
               with a focus on performance, user experience, and continuous learning.
               <!-- I am a self-motivated and hardworking software developer with a Bachelor's degree in Computer Application.
@@ -534,6 +570,26 @@
             <h2 class="section-title">Experience</h2>
 
 
+            <div class="experience-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-position">Mobile App Developer</div>
+                  <div class="exp-company">Zuppa Geo Navigation Technologies  <span style="font-weight:400;">
+                    <!-- <i class="fa-solid fa-link"
+                        style="font-size:10px;color:#2269cc;"></i> -->
+                      <!-- <a href="https://roatre.com/reg.html"
+                        style="text-decoration: none;">https://roatre.com/reg.html</a></span></div> -->
+                        </span></div>
+                </div>
+                <div class="exp-dates">04/2025 – Present</div>
+              </div>
+              <div class="exp-subtitle">Drone Navigation & Tracking Software Development</div>
+              <ul class="exp-bullets">
+                <li>Developed a drone navigation and mission control application with real-time drone tracking, antenna tracking, and interactive map integration. Implemented live RTSP video streaming, FPV VideoView, waypoint mission planning, DSM (Defence Series Map) map support, and weather integration using a Wind Speed API. Built flight control features including Position Hold, Return-to-Home (RTH), and Manual flight modes for efficient drone operations.</li>  
+
+              </ul>
+              <p style="font-size: 11px;font-weight: bold;color: #111827;">Tech Stack: Android Native (Java & XML) With Node.js (Express.js) - MongoDB</p>
+            </div>
 
 
             <div class="experience-item">
@@ -764,8 +820,50 @@
 </body>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  async function generatePDF() {
+    const { jsPDF } = window.jspdf;
 
+    const element = document.getElementById("resume");
+
+    // Force desktop layout
+    document.body.classList.add("pdf-mode");
+
+    await new Promise(r => setTimeout(r, 300));
+
+    const canvas = await html2canvas(element, {
+      scale: 3,
+      useCORS: true,
+      backgroundColor: "#ffffff"
+    });
+
+    const imgData = canvas.toDataURL("image/jpeg", 1.0);
+
+    const pdf = new jsPDF("p", "pt", "a4");
+
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+
+    const ratio = Math.min(
+      pdfWidth / canvas.width,
+      pdfHeight / canvas.height
+    );
+
+    const imgWidth = canvas.width * ratio;
+    const imgHeight = canvas.height * ratio;
+
+    pdf.addImage(imgData, "JPEG", 0, 0, imgWidth, imgHeight);
+
+    pdf.save("Ajith-Kumar-Resume.pdf");
+
+    document.body.classList.remove("pdf-mode");
+  }
+</script>
+
+
+<!-- 
 <script>
   function generatePDF() {
     const element = document.querySelector("#resume"); // 🔥 CHANGE HERE
@@ -802,6 +900,6 @@
       document.body.classList.remove("pdf-mode");
     });
   }
-</script>
+</script> -->
 
 </html>
